@@ -46,7 +46,6 @@ const PublicMeetingPage: React.FC = () => {
         setMeeting(meetingData);
 
         // Fetch first page of transcript segments
-        const base = (window as any).location?.origin?.replace(/:\d+$/, ':3001') || '';
         const segRes = await fetch(`${base}/api/public/meeting/${token}/transcript?limit=50`);
         if (segRes.ok) {
           const segJson = await segRes.json();
