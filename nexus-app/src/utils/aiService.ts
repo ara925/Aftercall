@@ -1,9 +1,17 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: import.meta.env.VITE_OPENAI_API_KEY,
-  dangerouslyAllowBrowser: true // Note: In production, API calls should be made from backend
-});
+let _openai: OpenAI | null = null;
+
+function getOpenAI(): OpenAI {
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY as string | undefined;
+  if (!_openai) {
+    if (!apiKey || apiKey.trim().length === 0) {
+      throw new Error('OpenAI API key is not configured. Please set VITE_OPENAI_API_KEY in your .env or disable AI features in Settings.');
+    }
+    _openai = new OpenAI({ apiKey, dangerouslyAllowBrowser: true });
+  }
+  return _openai;
+}
 
 export interface TranscriptSegment {
   timestamp: string;
@@ -24,6 +32,7 @@ export interface GeneratedTask {
  */
 export async function transcribeAudio(audioFile: File): Promise<{text: string, segments?: any[]}> {
   try {
+    const openai = getOpenAI();
     const transcription = await openai.audio.transcriptions.create({
       file: audioFile,
       model: 'whisper-1',
@@ -32,8 +41,8 @@ export async function transcribeAudio(audioFile: File): Promise<{text: string, s
     });
 
     return {
-      text: transcription.text || '',
-      segments: transcription.segments
+      text: (transcription as any).text || '',
+      segments: (transcription as any).segments
     };
   } catch (error) {
     console.error('Transcription error:', error);
@@ -51,6 +60,7 @@ export async function generateTasksFromTranscript(
   options?: { jobDescriptions?: Record<string, string>; autoAssign?: boolean }
 ): Promise<GeneratedTask[]> {
   try {
+    const openai = getOpenAI();
     // Build a readable roles summary for participants (only include provided participants)
     const rolesSummary = (() => {
       const jd = options?.jobDescriptions || {};
@@ -141,6 +151,7 @@ export async function identifySpeakers(
   participants: string[] = []
 ): Promise<TranscriptSegment[]> {
   try {
+    const openai = getOpenAI();
     // First, split transcript into basic segments (by sentences or time)
     const sentences = transcriptText.split(/[.!?]+/).filter(s => s.trim().length > 0);
     
