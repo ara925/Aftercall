@@ -255,7 +255,7 @@ class GoogleCalendarService {
   async getAccessTokenFromCode(code: string): Promise<any> {
     try {
       // Prefer using backend to exchange code securely
-      const backendBase = (import.meta as any).env?.VITE_BACKEND_URL || '';
+      const backendBase = (import.meta as any).env?.VITE_BACKEND_URL || window.location.origin.replace(/:\d+$/, ':3001');
       const url = `${backendBase}/api/auth/google/token`;
 
       const response = await fetch(url, {
