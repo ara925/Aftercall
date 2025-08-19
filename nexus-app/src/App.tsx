@@ -152,6 +152,9 @@ function App() {
                       </Suspense>
                     } />
                     
+                    {/* Public routes accessible even when logged in */}
+                    <Route path="/public/meeting/:token" element={<PublicMeetingPage />} />
+
                     {/* Enterprise Routes */}
                     <Route path="/admin/*" element={<EnterpriseRoutes />} />
                     <Route path="/organization/*" element={<EnterpriseRoutes />} />
