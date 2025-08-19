@@ -29,7 +29,8 @@ const PublicMeetingPage: React.FC = () => {
         setSegments([]);
 
         // Fetch meeting metadata
-        const metaRes = await fetch(`/api/public/meeting/${token}`, { signal: controller.signal });
+        const base = (window as any).location?.origin?.replace(/:\d+$/, ':3001') || '';
+        const metaRes = await fetch(`${base}/api/public/meeting/${token}`, { signal: controller.signal });
         if (!metaRes.ok) {
           if (metaRes.status === 404) {
             throw new Error('This public meeting link is invalid or has expired.');
