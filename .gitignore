@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files (DO NOT COMMIT SECRETS)
+.env
+.env.*
+*.env
+*.env.*
+**/.env
+**/.env.*
+supabase/.env
+nexus-app/.env
+
+# IDE/editor
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Trae workspace
+.trae/
+
+# Coverage and caches
+coverage/
+.next/
+out/
+*.tsbuildinfo
+.cache/
+**/.cache/
+
+# Temp files
+tmp/
+temp/
+
+# Vite caches
+nexus-app/.vite/
+
+# Local scripts that may contain credentials
+login-test.js
+supabase-login.js
+login-direct.js
+
+# Supabase local artifacts
+supabase/.temp/
+supabase/migrations/.temp/
