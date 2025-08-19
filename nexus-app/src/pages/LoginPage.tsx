@@ -18,8 +18,11 @@ const LoginPage: React.FC = () => {
     try {
       const { error } = await auth.signIn(email, password);
       if (error) {
-        setError(error.message);
+        setError(error.message || 'Invalid login credentials');
+        return;
       }
+      // On success, navigate to meetings
+      window.location.href = '/meetings';
     } catch (err) {
       setError('An unexpected error occurred');
     } finally {
