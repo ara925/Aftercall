@@ -222,7 +222,12 @@ const UploadRecordingPage: React.FC = () => {
       // Conditionally process with AI
       let aiResult: null | { transcript: string; segments: any[]; tasks: Array<{ title: string; description: string; assignee?: string; priority: 'low'|'medium'|'high'; due_date?: string }> } = null;
       if (aiPrefs.autoTranscribe) {
-        aiResult = await processWithAI(primaryFile, formData.participants, { jobDescriptions, autoAssign: aiPrefs.autoAssignTasks });
+        try {
+          aiResult = await processWithAI(primaryFile, formData.participants, { jobDescriptions, autoAssign: aiPrefs.autoAssignTasks });
+        } catch (aiErr: any) {
+          console.warn('AI processing unavailable, proceeding without AI:', aiErr?.message || aiErr);
+          aiResult = null;
+        }
       }
 
       // Create meeting record with AI results (if any)
