@@ -330,7 +330,7 @@ class TokenManager {
    * Refresh Zoom token
    */
   private async refreshZoomToken(refreshToken: string): Promise<any> {
-    const credentials = btoa(`${(import.meta as any).env?.VITE_ZOOM_CLIENT_ID || ''}:${process.env.REACT_APP_ZOOM_CLIENT_SECRET}`);
+    const credentials = btoa(`${(import.meta as any).env?.VITE_ZOOM_CLIENT_ID || ''}:${(import.meta as any).env?.VITE_ZOOM_CLIENT_SECRET || ''}`);
     
     const response = await fetch('https://zoom.us/oauth/token', {
       method: 'POST',
