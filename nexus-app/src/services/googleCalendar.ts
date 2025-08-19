@@ -323,7 +323,7 @@ class GoogleCalendarService {
           }
           
           if (!this.gisInitialized) {
-            this.tokenClient = window.google.accounts.oauth2.initTokenClient({
+            this.tokenClient = window.google?.accounts?.oauth2?.initTokenClient({
               client_id: this.config.clientId,
               scope: SCOPES,
               callback: (tokenResponse: any) => {
