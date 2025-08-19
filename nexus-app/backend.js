@@ -102,6 +102,17 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Handle malformed JSON early with a 400 response instead of 500
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && 'body' in err) {
+    return res.status(400).json({
+      error: 'invalid_json',
+      error_description: 'Malformed JSON in request body'
+    });
+  }
+  next(err);
+});
+
 // Create HTTP server and Socket.IO
 const server = createServer(app);
 const io = new SocketIOServer(server, {
