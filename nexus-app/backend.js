@@ -590,7 +590,7 @@ app.get('/api/public/meeting/:token/transcript', publicApiLimiter, transcriptSpe
     const { page = 1, limit = 50, search = '' } = req.query;
     
     if (!supabase) {
-      return res.status(503).json({ error: 'Service temporarily unavailable' });
+      return res.status(404).json({ error: 'Meeting not found or not publicly accessible' });
     }
     
     // First verify the meeting exists and is public
