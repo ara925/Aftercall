@@ -99,12 +99,22 @@ app.use(cors({
   origin: ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5174', 'http://127.0.0.1:5174'],
   credentials: true
 }));
-app.use(express.json({ limit: '10mb' }));
+// Handle malformed JSON early with a 400 response instead of 500
+app.use(express.json({ 
+  limit: '10mb',
+  verify: (req, res, buf, encoding) => {
+    try {
+      JSON.parse(buf);
+    } catch (e) {
+      throw new SyntaxError('Malformed JSON in request body');
+    }
+  }
+}));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Handle malformed JSON early with a 400 response instead of 500
+// Error handler for malformed JSON
 app.use((err, req, res, next) => {
-  if (err instanceof SyntaxError && 'body' in err) {
+  if (err instanceof SyntaxError && err.message.includes('Malformed JSON')) {
     return res.status(400).json({
       error: 'invalid_json',
       error_description: 'Malformed JSON in request body'
