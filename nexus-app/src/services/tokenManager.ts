@@ -355,7 +355,7 @@ class TokenManager {
    * Refresh Microsoft token
    */
   private async refreshMicrosoftToken(refreshToken: string): Promise<any> {
-    const tenantId = process.env.REACT_APP_MICROSOFT_TENANT_ID || 'common';
+    const tenantId = (import.meta as any).env?.VITE_MICROSOFT_TENANT_ID || 'common' || 'common';
     const tokenUrl = `https://login.microsoftonline.com/${tenantId}/oauth2/v2.0/token`;
     
     const response = await fetch(tokenUrl, {
